@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -6,7 +7,7 @@ import { Input } from '@/components/ui/input';
 import { ProjectCard } from '@/components/ProjectCard';
 import { ContactModal } from '@/components/ContactModal';
 import { supabase } from '@/integrations/supabase/client';
-import { TrendingUp, Users, DollarSign, MapPin, Search, Filter } from 'lucide-react';
+import { TrendingUp, Users, DollarSign, MapPin, Search, Filter, CheckCircle } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
 import { useNavigate } from 'react-router-dom';
 
@@ -42,12 +43,23 @@ const Discovery = () => {
   const [contactModalOpen, setContactModalOpen] = useState(false);
   const [searchTrend, setSearchTrend] = useState('');
   const [loading, setLoading] = useState(true);
+  const [showNewProjectBanner, setShowNewProjectBanner] = useState(false);
   const { user } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
 
   useEffect(() => {
     fetchDiscoveryData();
-  }, []);
+    
+    // Check if we're coming from project creation
+    if (location.state?.newProjectCreated) {
+      setShowNewProjectBanner(true);
+      // Auto-hide banner after 5 seconds
+      setTimeout(() => setShowNewProjectBanner(false), 5000);
+      // Scroll to top to show the banner
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [location.state]);
 
   const fetchDiscoveryData = async () => {
     try {
@@ -139,6 +151,29 @@ const Discovery = () => {
   return (
     <div className="min-h-screen bg-background">
       <div className="container mx-auto px-4 py-8">
+        {/* Success Banner for New Project */}
+        {showNewProjectBanner && (
+          <div className="mb-6 bg-green-50 border border-green-200 rounded-lg p-4">
+            <div className="flex items-center gap-3">
+              <CheckCircle className="h-5 w-5 text-green-600" />
+              <div className="flex-1">
+                <h3 className="font-medium text-green-800">Project Created Successfully!</h3>
+                <p className="text-sm text-green-700">
+                  Your new project is now live and visible in the trending projects below.
+                </p>
+              </div>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setShowNewProjectBanner(false)}
+                className="text-green-600 hover:text-green-700 hover:bg-green-100"
+              >
+                ×
+              </Button>
+            </div>
+          </div>
+        )}
+
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-foreground mb-2">
             Discovery Hub
@@ -238,12 +273,21 @@ const Discovery = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredTrending.map((project) => (
-              <ProjectCard
-                key={project.id}
-                project={project}
-                onContact={handleContact}
-              />
+            {filteredTrending.map((project, index) => (
+              <div key={project.id} className="relative">
+                {index === 0 && showNewProjectBanner && (
+                  <div className="absolute -top-2 -right-2 z-10">
+                    <Badge className="bg-green-500 text-white text-xs px-2 py-1">
+                      <CheckCircle className="h-3 w-3 mr-1" />
+                      New!
+                    </Badge>
+                  </div>
+                )}
+                <ProjectCard
+                  project={project}
+                  onContact={handleContact}
+                />
+              </div>
             ))}
           </div>
 
