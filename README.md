@@ -1,7 +1,7 @@
 # Spirit  
 **Project/Startup Finder**
 
-Spirit is a platform where students can list their technical projects or startup ideas so other students can easily discover, join, or support them. It reduces the barriers to collaboration and helps projects grow by connecting builders, advisors, testers, and even investors.
+Spirit is a platform where anyone can list their technical projects or startup ideas so others can easily discover, join, or support them. It reduces the barriers to collaboration and helps projects grow by connecting builders, advisors, testers, and even investors.
 
 ---
 
