@@ -5,6 +5,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Badge } from '@/components/ui/badge';
 import { ProjectCard } from '@/components/ProjectCard';
 import { ContactModal } from '@/components/ContactModal';
+import { AIRecommendationModal } from '@/components/AIRecommendationModal';
 import { supabase } from '@/integrations/supabase/client';
 import { Search, Filter, Plus } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
@@ -152,6 +153,19 @@ const Projects = () => {
             </div>
 
             <div className="flex gap-2">
+              <AIRecommendationModal onProjectSelect={(project) => {
+                // When a project is selected from AI recommendations, 
+                // we can optionally highlight it or scroll to it
+                const element = document.getElementById(`project-${project.id}`);
+                if (element) {
+                  element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                  element.classList.add('ring-2', 'ring-primary', 'ring-opacity-50');
+                  setTimeout(() => {
+                    element.classList.remove('ring-2', 'ring-primary', 'ring-opacity-50');
+                  }, 3000);
+                }
+              }} />
+              
               <Select value={selectedCategory} onValueChange={setSelectedCategory}>
                 <SelectTrigger className="w-[150px]">
                   <SelectValue placeholder="Category" />
@@ -227,11 +241,12 @@ const Projects = () => {
         {/* Projects Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredProjects.map((project) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              onContact={handleContact}
-            />
+            <div key={project.id} id={`project-${project.id}`}>
+              <ProjectCard
+                project={project}
+                onContact={handleContact}
+              />
+            </div>
           ))}
         </div>
 

@@ -59,6 +59,31 @@ This project is built with:
 - React
 - shadcn-ui
 - Tailwind CSS
+- FriendliAI (for AI-powered project recommendations)
+
+## AI-Powered Project Recommendations
+
+This project now includes an AI-powered recommendation system that helps users find relevant projects based on natural language prompts.
+
+### Features:
+- **Smart Filtering**: Users can describe what they're looking for in natural language
+- **AI Analysis**: The system uses FriendliAI's Llama 3.1 model to analyze project relevance
+- **Contextual Matching**: Considers skills, location, remote preferences, team size, and project type
+- **Interactive Results**: Click on recommended projects to view details
+
+### How to Use:
+1. Navigate to the Projects page
+2. Click the "AI Recommendations" button
+3. Describe what you're looking for (e.g., "remote-friendly tech projects that need frontend developers")
+4. Get personalized project recommendations
+
+### Setup:
+1. Create a `.env.local` file in the project root
+2. Add your FriendliAI token: `VITE_FRIENDLI_TOKEN=your_token_here`
+3. Restart the development server
+
+### Example Prompt:
+"I'm looking for sustainability-focused projects that need Python developers and allow remote work"
 
 ## How can I deploy this project?
 
