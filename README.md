@@ -1,18 +1,25 @@
-Spirit
+# Spirit  
+**Project/Startup Finder**
 
-Project/Startup Finder
+Spirit is a platform where students can list their technical projects or startup ideas so other students can easily discover, join, or support them. It reduces the barriers to collaboration and helps projects grow by connecting builders, advisors, testers, and even investors.
 
-Students (specifically) can list their technical project or startup ideas for other students to be able to search them and join their team or support the product  
-Features:
-search/filter by interest
-Join personal project teams
-Filter by classes if class projects need teams
-Investors can find projects they like and invest
-Set up calls
-Advisors can also find projects to mentor
-Students interested in testing or finding new products can discover stuff on here
-To run:
-Clone the repo into your local machine
-In your terminal:
-npm i //to install necessary dependencies
-npm run dev //will open site in localhost
+---
+
+## 🚀 Features
+- 🔍 Search and filter by interest  
+- 👥 Join personal project teams  
+- 📚 Filter by classes (perfect for class projects needing teammates)  
+- 💸 Investors can discover projects to support  
+- 📞 Built-in call setup for collaboration  
+- 🎓 Advisors can find and mentor projects  
+- 🧪 Students interested in testing or exploring new products can discover them here  
+
+---
+
+## Installation & Run
+1. Clone the repo into your local machine:
+2. Install necessary dependencies:
+       terminal command: npm i
+3. Start the development server:
+       terminal command: npm run dev
+4. Open your browser and visit the localhost link from your terminal if it doesn't automatically open.
