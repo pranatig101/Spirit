@@ -1,4 +1,4 @@
-##Spirit
+Spirit
 Project/Startup Finder
 
 Anyone can list their technical project or startup ideas for other students to be able to search them and join their team or support the product  
