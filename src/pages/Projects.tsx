@@ -123,10 +123,10 @@ const Projects = () => {
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
           <div>
             <h1 className="text-3xl font-bold text-foreground mb-2">
-              Discover Projects
+              Discover Projects/Startups
             </h1>
             <p className="text-muted-foreground">
-              Find amazing projects and startups to connect with
+              Find amazing projects and startups to connect with, invest in, or work on!
             </p>
           </div>
 

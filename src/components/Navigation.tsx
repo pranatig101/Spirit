@@ -23,10 +23,7 @@ const Navigation = () => {
           
           <div className="hidden md:flex items-center gap-6">
             <Button variant="ghost" onClick={() => navigate('/projects')}>
-              Projects
-            </Button>
-            <Button variant="ghost" onClick={() => navigate('/discovery')}>
-              Discovery
+              Discover
             </Button>
             {user && (
               <Button variant="ghost" onClick={() => navigate('/create-project')}>

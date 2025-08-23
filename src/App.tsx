@@ -9,7 +9,6 @@ import Index from "./pages/Index";
 import Auth from "./pages/Auth";
 import Projects from "./pages/Projects";
 import Profile from "./pages/Profile";
-import Discovery from "./pages/Discovery";
 import CreateProject from "./pages/CreateProject";
 import NotFound from "./pages/NotFound";
 
@@ -29,7 +28,6 @@ const App = () => (
               <Route path="/auth" element={<Auth />} />
               <Route path="/projects" element={<Projects />} />
               <Route path="/profile" element={<Profile />} />
-              <Route path="/discovery" element={<Discovery />} />
               <Route path="/create-project" element={<CreateProject />} />
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
               <Route path="*" element={<NotFound />} />

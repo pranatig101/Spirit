@@ -186,7 +186,7 @@ const CreateProject = () => {
         description: "Your project is now live and visible to the community.",
       });
 
-      navigate(`/discovery`, { state: { newProjectCreated: true } });
+      navigate(`/projects`);
     } catch (error: any) {
       console.error('Error creating project:', error);
       
