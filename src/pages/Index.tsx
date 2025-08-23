@@ -65,51 +65,6 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Navigation */}
-      <nav className="border-b bg-background/80 backdrop-blur-sm sticky top-0 z-50">
-        <div className="container mx-auto px-4 py-4">
-          <div className="flex justify-between items-center">
-            <div className="flex items-center gap-2">
-              <Sparkles className="h-8 w-8 text-primary" />
-              <span className="text-2xl font-bold bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent">
-                Spirit
-              </span>
-            </div>
-            
-            <div className="hidden md:flex items-center gap-6">
-              <Button variant="ghost" onClick={() => navigate('/projects')}>
-                Projects
-              </Button>
-              <Button variant="ghost" onClick={() => navigate('/discovery')}>
-                Discovery
-              </Button>
-              {user ? (
-                <div className="flex items-center gap-2">
-                  <Button variant="outline" onClick={() => navigate('/profile')}>
-                    Profile
-                  </Button>
-                </div>
-              ) : (
-                <Button onClick={() => navigate('/auth')}>
-                  Sign In
-                </Button>
-              )}
-            </div>
-
-            <div className="md:hidden">
-              {user ? (
-                <Button size="sm" onClick={() => navigate('/profile')}>
-                  Profile
-                </Button>
-              ) : (
-                <Button size="sm" onClick={() => navigate('/auth')}>
-                  Sign In
-                </Button>
-              )}
-            </div>
-          </div>
-        </div>
-      </nav>
 
       {/* Hero Section */}
       <section className="relative py-20 bg-gradient-to-br from-primary/5 via-background to-secondary/10">
